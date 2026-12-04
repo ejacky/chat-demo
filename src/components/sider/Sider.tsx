@@ -13,10 +13,11 @@ import { showToast } from '../base/toastState.js'
 import { openSettings } from '../settings/settingsDialogState.js'
 import { closeMobileSider, useMobileSider } from './mobileSiderState.js'
 import { SessionItem } from './SessionItem.js'
+import type { SiderSide } from './side.js'
 import styles from './Sider.module.css'
 
 /** 展开的侧边栏：名称与收起按钮、开启新对话、按时间分组的会话列表、底部设置；移动端放在抽屉里，收起按钮关闭抽屉 */
-export const Sider = ({ mobile = false }: { mobile?: boolean }) => {
+export const Sider = ({ mobile = false, side = 'left' }: { mobile?: boolean; side?: SiderSide }) => {
   const t = useTranslate()
   const sessions = useChatStore((state) => state.sessions)
   const activeId = useChatStore((state) => state.activeId)
@@ -50,7 +51,7 @@ export const Sider = ({ mobile = false }: { mobile?: boolean }) => {
   }, [])
 
   return (
-    <div className={clsx(styles.sider, mobile && styles.mobile)}>
+    <div className={clsx(styles.sider, mobile && styles.mobile, side === 'right' && styles.right)}>
       <div className={styles.top}>
         <div className={styles.appName}>{t('appName')}</div>
         <IconButton
@@ -141,7 +142,7 @@ export const Sider = ({ mobile = false }: { mobile?: boolean }) => {
 }
 
 /** 移动端抽屉：浮在页面上方，点空白区域关闭。 */
-export const MobileSider = () => {
+export const MobileSider = ({ side = 'left' }: { side?: SiderSide }) => {
   const open = useMobileSider((state) => state.open)
   if (!open) {
     return null
@@ -149,8 +150,8 @@ export const MobileSider = () => {
   return (
     <>
       <div className={styles.drawerMask} onClick={closeMobileSider} />
-      <div className={styles.drawer}>
-        <Sider mobile />
+      <div className={clsx(styles.drawer, side === 'right' && styles.drawerRight)}>
+        <Sider mobile side={side} />
       </div>
     </>
   )

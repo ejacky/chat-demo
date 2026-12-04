@@ -7,6 +7,11 @@
   padding: 12px 10px 4px;
 }
 
+/* 右侧侧栏：菜单按钮换到右端，标题与「新对话」顺序不变。 */
+.right {
+  flex-direction: row-reverse;
+}
+
 .title {
   flex: 1;
   min-width: 0;

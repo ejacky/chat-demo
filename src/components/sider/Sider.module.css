@@ -10,6 +10,12 @@
   background-color: var(--dsw-specific-sidebar-fill);
 }
 
+/* 侧栏放在主栏右侧时，分隔线换到左侧。 */
+.right {
+  border-right: none;
+  border-left: 1px solid var(--dsw-alias-border-l1);
+}
+
 .top {
   display: flex;
   align-items: center;
@@ -179,6 +185,13 @@
   margin: 12px 0 0 16px;
 }
 
+/* 侧栏收起到右侧时，按钮组贴着右上角。 */
+.collapsedRight {
+  left: auto;
+  right: 0;
+  margin: 12px 16px 0 0;
+}
+
 .collapsedGroup {
   display: flex;
   align-items: center;
@@ -198,6 +211,12 @@
   bottom: 0;
   left: 0;
   z-index: 800;
+}
+
+/* 右侧侧栏的移动端抽屉从右边滑出。 */
+.drawerRight {
+  left: auto;
+  right: 0;
 }
 
 .drawerMask {

@@ -5,6 +5,7 @@ import type { Session } from '../../services/chat/types.js'
 import { ChatInput } from '../chatInput/ChatInput.js'
 import { MessageList } from '../messages/MessageList.js'
 import { MobileHeader } from './MobileHeader.js'
+import type { SiderSide } from '../sider/side.js'
 import styles from './SessionView.module.css'
 
 /** 会话页：标题栏（移动端为顶栏）+ 消息列表，输入框吸底 */
@@ -12,10 +13,12 @@ export const SessionView = ({
   session,
   streaming,
   siderCollapsed,
+  siderSide = 'left',
 }: {
   session: Session
   streaming: boolean
   siderCollapsed: boolean
+  siderSide?: SiderSide
 }) => {
   const t = useTranslate()
   const isMobile = useIsMobile()
@@ -23,10 +26,15 @@ export const SessionView = ({
   return (
     <div className={styles.view}>
       {isMobile ? (
-        <MobileHeader title={title} />
+        <MobileHeader title={title} side={siderSide} />
       ) : (
         <div className={styles.header}>
-          <div className={clsx(styles.title, siderCollapsed && styles.withCollapsedSider)}>
+          <div
+            className={clsx(
+              styles.title,
+              siderCollapsed && siderSide === 'left' && styles.withCollapsedSider
+            )}
+          >
             {title}
           </div>
         </div>

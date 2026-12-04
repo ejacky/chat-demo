@@ -24,9 +24,11 @@ import { stopReadAloud } from '../services/speech/readAloud.js'
 import { CollapsedSider } from '../components/sider/CollapsedSider.js'
 import { closeMobileSider } from '../components/sider/mobileSiderState.js'
 import { MobileSider, Sider } from '../components/sider/Sider.js'
+import type { SiderSide } from '../components/sider/side.js'
 import styles from './App.module.css'
 
-export const App = () => {
+/** 应用外壳；`siderSide` 决定会话侧栏贴在主栏左侧（默认）还是右侧。 */
+export const App = ({ siderSide = 'left' }: { siderSide?: SiderSide } = {}) => {
   const t = useTranslate()
   const isMobile = useIsMobile()
   const locale = useSettings((state) => state.locale)
@@ -73,10 +75,16 @@ export const App = () => {
     ensureApiKey()
   }, [])
 
+  const sider = isMobile
+    ? <MobileSider side={siderSide} />
+    : siderCollapsed
+      ? null
+      : <Sider side={siderSide} />
+
   return (
     <>
       <div ref={frameRef} className={styles.frame}>
-        {isMobile ? <MobileSider /> : siderCollapsed ? null : <Sider />}
+        {siderSide === 'left' ? sider : null}
         <main className={styles.main}>
           {saveError ? (
             <div className={styles.saveError} role="alert">
@@ -92,10 +100,10 @@ export const App = () => {
             </div>
           ) : null}
           <div className={styles.content}>
-            {siderCollapsed ? <CollapsedSider /> : null}
+            {siderCollapsed ? <CollapsedSider side={siderSide} /> : null}
             {!ready || (activeId !== null && !session) ? (
               <div className={styles.loadingView}>
-                {isMobile ? <MobileHeader /> : null}
+                {isMobile ? <MobileHeader side={siderSide} /> : null}
                 <div className={styles.loadingState} role="status" aria-live="polite">
                   <span>
                     {(!ready ? initError : sessionLoadError)
@@ -124,6 +132,7 @@ export const App = () => {
                 session={session}
                 streaming={streaming}
                 siderCollapsed={siderCollapsed}
+                siderSide={siderSide}
               />
             ) : (
               <Welcome />
@@ -131,6 +140,7 @@ export const App = () => {
           </div>
         </main>
         <SearchPanel />
+        {siderSide === 'right' ? sider : null}
       </div>
       <SettingsDialog />
       <Toast />
